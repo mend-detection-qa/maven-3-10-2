@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
+         http://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <groupId>com.example.mend.probes</groupId>
+  <artifactId>version-range-cache-fix</artifactId>
+  <version>1.0.0</version>
+  <packaging>pom</packaging>
+
+  <!--
+    Probe: version-range-cache-fix
+    Category: version_constraints
+    Maven version under test: 3.10.2
+
+    This multi-module project exercises the VersionRangeRestriction
+    caching bug fixed in Maven 3.10.2.  The root module depends on two
+    local child modules (lib-a, lib-b) that each declare a DIFFERENT
+    version range on commons-lang3:
+
+      lib-a: commons-lang3 range [3.0,4.0)
+      lib-b: commons-lang3 range [3.12,3.14)
+
+    Correct behaviour (Maven 3.10.2+):
+      Intersection of [3.0,4.0) and [3.12,3.14) = [3.12,3.14)
+      Highest available version in that range = 3.13.0
+
+    Buggy behaviour (Maven before 3.10.2):
+      The VersionRangeRestriction object computed for the first path
+      ([3.0,4.0) via lib-a) is cached and reused for the second path
+      (lib-b).  The effective range becomes [3.0,4.0) instead of
+      [3.12,3.14), so Maven resolves to the highest version in [3.0,4.0)
+      which is 3.17.0, not 3.13.0.
+  -->
+
+  <modules>
+    <module>lib-a</module>
+    <module>lib-b</module>
+  </modules>
+
+  <properties>
+    <maven.compiler.source>17</maven.compiler.source>
+    <maven.compiler.target>17</maven.compiler.target>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+  </properties>
+
+  <!--
+    Root depends on both child modules so that their transitive
+    version-range constraints on commons-lang3 must be intersected
+    by Maven's range resolver in a single resolution context.
+  -->
+  <dependencies>
+    <dependency>
+      <groupId>com.example.mend.probes</groupId>
+      <artifactId>lib-a</artifactId>
+      <version>1.0-SNAPSHOT</version>
+    </dependency>
+    <dependency>
+      <groupId>com.example.mend.probes</groupId>
+      <artifactId>lib-b</artifactId>
+      <version>1.0-SNAPSHOT</version>
+    </dependency>
+  </dependencies>
+
+</project>
