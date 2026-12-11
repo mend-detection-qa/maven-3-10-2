@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
+         http://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <parent>
+    <groupId>com.example.mend.probes</groupId>
+    <artifactId>version-range-cache-fix</artifactId>
+    <version>1.0.0</version>
+  </parent>
+
+  <artifactId>lib-b</artifactId>
+  <version>1.0-SNAPSHOT</version>
+
+  <!--
+    lib-b declares commons-lang3 with the NARROW range [3.12,3.14).
+    This is the SECOND path that the Maven range resolver encounters.
+
+    Correct behaviour: Maven intersects [3.0,4.0) (from lib-a) with
+    [3.12,3.14) (this module) to get [3.12,3.14), then picks the
+    highest available version: 3.13.0.
+
+    Buggy behaviour (Maven before 3.10.2): the VersionRangeRestriction
+    cached from the lib-a path bleeds in here.  The resolver sees
+    [3.0,4.0) for BOTH paths, computes intersection as [3.0,4.0), and
+    resolves to 3.17.0 (wrong answer, not 3.13.0).
+  -->
+  <dependencies>
+    <dependency>
+      <groupId>org.apache.commons</groupId>
+      <artifactId>commons-lang3</artifactId>
+      <version>[3.12,3.14)</version>
+    </dependency>
+  </dependencies>
+
+</project>
