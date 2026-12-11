@@ -1,0 +1,61 @@
+{
+  "generated_at": "2026-12-11T00:00:00Z",
+  "packages": {
+    "commons-lang3": {
+      "dependencies": [],
+      "group": "main",
+      "source": "registry",
+      "source_detail": {
+        "groupId": "org.apache.commons",
+        "version_range": "[3.12,3.14)",
+        "version_range_before_intersection": {
+          "lib-a": "[3.0,4.0)",
+          "lib-b": "[3.12,3.14)"
+        }
+      },
+      "version": "3.13.0"
+    },
+    "lib-a": {
+      "dependencies": [
+        "commons-lang3"
+      ],
+      "group": "main",
+      "source": "local",
+      "source_detail": {
+        "groupId": "com.example.mend.probes",
+        "path": "./lib-a"
+      },
+      "version": "1.0-SNAPSHOT"
+    },
+    "lib-b": {
+      "dependencies": [
+        "commons-lang3"
+      ],
+      "group": "main",
+      "source": "local",
+      "source_detail": {
+        "groupId": "com.example.mend.probes",
+        "path": "./lib-b"
+      },
+      "version": "1.0-SNAPSHOT"
+    }
+  },
+  "pm": "maven",
+  "pm_version_tested": "3.10.2",
+  "pm_version_under_test": "3.10.2",
+  "root": {
+    "dependencies": [
+      "lib-a",
+      "lib-b"
+    ],
+    "name": "version-range-cache-fix",
+    "version": "1.0.0"
+  },
+  "schema_version": "1.2",
+  "source_file": "pom.xml",
+  "warnings": [
+    "Version range intersection probe: lib-a declares [3.0,4.0), lib-b declares [3.12,3.14). Maven 3.10.2+ intersects to [3.12,3.14), resolving to 3.13.0.",
+    "Pre-3.10.2 bug: VersionRangeRestriction from first path ([3.0,4.0) via lib-a) is cached and reused for lib-b's path; effective range becomes [3.0,4.0), resolving incorrectly to 3.17.0.",
+    "If Mend reports commons-lang3 at 3.17.0 this indicates the UA is running Maven < 3.10.2. Expected version under Maven 3.10.2 is 3.13.0."
+  ]
+}
