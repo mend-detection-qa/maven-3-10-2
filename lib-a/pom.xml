@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
+         http://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <parent>
+    <groupId>com.example.mend.probes</groupId>
+    <artifactId>version-range-cache-fix</artifactId>
+    <version>1.0.0</version>
+  </parent>
+
+  <artifactId>lib-a</artifactId>
+  <version>1.0-SNAPSHOT</version>
+
+  <!--
+    lib-a declares commons-lang3 with the WIDE range [3.0,4.0).
+    This is the FIRST path that the Maven range resolver encounters.
+    Under the pre-3.10.2 bug, the VersionRangeRestriction computed
+    for this path gets cached and incorrectly reused when the resolver
+    later processes lib-b's narrower range.
+  -->
+  <dependencies>
+    <dependency>
+      <groupId>org.apache.commons</groupId>
+      <artifactId>commons-lang3</artifactId>
+      <version>[3.0,4.0)</version>
+    </dependency>
+  </dependencies>
+
+</project>
