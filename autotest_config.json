@@ -5,7 +5,7 @@
     "validate_scan_output": true,
     "_comment_validate_scan_output": "Whether to validate the scan output/exit code. Options: true | false. Default: true",
     "scan_output": {
-      "_security_scan_report_conclusion": "success",
+      "security_scan_report_conclusion": "success",
       "_comment_security_scan_report_conclusion": "Optional. Expected scan report conclusion. Options: 'success' | 'failure'. This validates the security scan result status. If not provided, this check will not be performed.",
       "total_libs_scanned": {
         "eq": 3
@@ -129,7 +129,7 @@
       "expected_min_commits": {
         "gte": 1
       },
-      "_comment_expected_min_commits": "Optional. Expected minimum number of commits per contributor with comparison operator. Operators: gt (>), gte (>=), lt (<), lte (<=), eq (==). Default: {'gte': 1}. If not provided, only checks commits >= 1.",
+      "_comment_expected_min_commits": "Optional. Expected minimum number of commits per contributor with comparison operator. Operators: gt (>), gte (>=), lt (<), lte (<=), eq (==). Default: {'gte': 1}. If not provided, only checks checks commits >= 1.",
       "expected_total_contributors": {},
       "_comment_expected_total_contributors": "Optional. Expected total number of contributors with comparison operator. Operators: gt (>), gte (>=), lt (<), lte (<=), eq (==). Example: {'gte': 1} or {'eq': 5}. If not provided, this check will not be performed."
     }
